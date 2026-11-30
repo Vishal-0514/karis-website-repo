@@ -42,6 +42,12 @@ export default {
 
   apps: {
     karis: { name: 'KARIS', status: 'In development' },
-    kyaKhaun: { name: 'Kya Khaun?', status: 'In development' },
+    kyaKhaun: {
+      name: 'Kya Khaun?',
+      status: 'In development',
+      // Store pages, used by the "a dish was shared with you" page. Leave a link empty to hide its button.
+      playStore: 'https://play.google.com/store/apps/details?id=app.kyakhaun',
+      appStore: '',
+    },
   },
 };

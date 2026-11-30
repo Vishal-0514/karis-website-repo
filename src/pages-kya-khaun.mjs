@@ -109,7 +109,7 @@ ${policy({
     {
       title: 'What we collect and why',
       html: `<table><thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead><tbody>
-<tr><td><strong>Account:</strong> your name and email address. If you sign in with Google or Apple, the name and email on that account.</td><td>To sign you in and keep your account. Passwords are handled by Google Firebase; we never see them.</td></tr>
+<tr><td><strong>Account:</strong> your name and email address. If you sign in with Google or Apple, the name and email on that account. If you sign in with your mobile number, that number instead of an email.</td><td>To sign you in and keep your account. Passwords are handled by Google Firebase; we never see them. For mobile sign-in we send you a one-time code on WhatsApp; we keep only a scrambled copy of the code for a few minutes.</td></tr>
 <tr><td><strong>Your food profile</strong> (optional): veg or non-veg, spice level, cuisines you like, and allergies or foods you avoid.</td><td>To suggest recipes that suit you. You can change them in Settings.</td></tr>
 <tr><td><strong>Date of birth</strong> (optional), only if you add it.</td><td>To check you are 18 or older before the adults-only Bar opens. Checked on our server; not used for anything else.</td></tr>
 <tr><td><strong>Saved recipes and history</strong>: recipes you save, open or plan.</td><td>For your Saved list and History. We don't build a taste profile from it.</td></tr>
@@ -145,7 +145,7 @@ ${policy({
       html: `<p>We don't sell personal data. These service providers process data on our behalf, only to run the app:</p>
 <ul>
 <li><strong>Anthropic</strong>: AI replies and photo checks, only if you agree (USA).</li>
-<li><strong>Google Firebase</strong>: sign-in and account emails. <strong>Google Cloud Text-to-Speech</strong>: turns Chatora's lines into a male or female voice, when you choose to hear them.</li>
+<li><strong>Google Firebase</strong>: sign-in and account emails. <strong>WhatsApp (Meta)</strong>: sends the sign-in code when you sign in with your mobile number; it receives your number and the code. <strong>Google Cloud Text-to-Speech</strong>: turns Chatora's lines into a male or female voice, when you choose to hear them.</li>
 <li><strong>Sentry</strong> (Functional Software, Inc.): crash and error reports, so we can fix problems.</li>
 <li><strong>MongoDB Atlas</strong>: our database. <strong>Google Cloud Run</strong> (Mumbai, India): our server; <strong>Render</strong> also runs it while older test versions of the app are in use.</li>
 </ul>
@@ -172,7 +172,7 @@ ${policy({
     },
     {
       title: 'Security',
-      html: `<p>Data travels over encrypted connections (HTTPS). Sign-in is handled by Firebase, and the app keeps its sign-in token in the phone's secure storage. Access to our systems is limited to people who need it.</p>`,
+      html: `<p>Data travels over encrypted connections (HTTPS). Sign-in is handled by Firebase (or, for mobile numbers, by a one-time code on WhatsApp), and the app keeps its sign-in token in the phone's secure storage. Access to our systems is limited to people who need it.</p>`,
     },
     {
       title: 'Changes and contact',
@@ -201,6 +201,29 @@ ${policy({
     { title: 'Changes, law and contact', html: `<p>We may update the app and these terms; when a change matters, we'll tell you in the app. These terms are governed by the laws of India, and the courts of Mumbai have jurisdiction. Questions? Write to ${support}.</p>` },
   ],
 })}`,
+  },
+
+  {
+    // Where a dish shared from the app lands (?id=…). public/dish.js opens it in the app
+    // when it's installed, otherwise the store buttons below do the job.
+    path: `${base}/dish`,
+    noindex: true,
+    title: 'A dish for you on Kya Khaun?',
+    description: 'Someone shared a dish with you on Kya Khaun?, the home cooking app. Open it in the app, or get the app free.',
+    body: `${hero({
+      title: 'Someone shared a dish with you',
+      lead: 'Open it in Kya Khaun? to see the recipe and cook it step by step, with Chatora guiding you.',
+      extra: `<p class="rise d2" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+  <a class="btn" id="open-dish" href="kyakhaun://">Open in the app</a>
+  ${site.apps.kyaKhaun.playStore ? `<a class="btn secondary" href="${site.apps.kyaKhaun.playStore}">Get it on Google Play</a>` : ''}
+  ${site.apps.kyaKhaun.appStore ? `<a class="btn secondary" href="${site.apps.kyaKhaun.appStore}">Download on the App Store</a>` : ''}
+</p>`,
+    })}
+<div class="wrap prose">
+  <h2>Don't have the app yet?</h2>
+  <p>Get Kya Khaun? free from your app store, sign in, then tap the link you were sent again: the dish opens straight away.</p>
+</div>
+<script src="/dish.js"></script>`,
   },
 
   {
